@@ -74,7 +74,7 @@ export function Portfolio() {
     <section id="work" className="px-5 py-16 sm:px-10 sm:py-24">
       <SectionHeading kicker="Featured Portfolio" />
 
-      <div ref={gridRef} className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div ref={gridRef} className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
           <ProjectCard key={project.title} project={project} />
         ))}
