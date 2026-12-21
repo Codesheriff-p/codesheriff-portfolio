@@ -112,7 +112,7 @@ export const projects: Project[] = [
   {
     title: "Hospital Management System",
     type: "Healthcare Platform",
-    year: "2025",
+    year: "2026",
     description:
       "A full hospital platform covering patient registration, appointment scheduling, staff management, and billing. JWT + bcrypt authentication with role-based access control for Admin, Doctor, Nurse, and Patient roles, deployed as a decoupled Next.js frontend with an Express REST API backend.",
     stack: [
@@ -149,8 +149,7 @@ export const projects: Project[] = [
     title: "Infinity Business Center website",
     type: "Business Website",
     year: "2026",
-    description:
-      "Redesign of infinitybiz.ro, prepared by Northstack Technologies. Static site built with Astro.",
+    description: "Redesign of infinitybiz.ro . Static site built with Astro.",
     stack: [
       "Astro",
       "TypeScript",
@@ -162,6 +161,24 @@ export const projects: Project[] = [
     thumbnail: "from-orange-400 via-rose-500 to-red-600",
     githubUrl: "https://github.com/Codesheriff-p/infinity-business-center.git",
     previewUrl: "https://infinity-business-center.vercel.app",
+  },
+  {
+    title: "Detailing Maniacs — website redesign",
+    type: "Business Website",
+    year: "2026",
+    description:
+      "Redesign of detailingmaniacs.ro prepared built with Astro as a fast static site.",
+    stack: [
+      "Astro",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "GSAP",
+      "React Router",
+      "EmailJS",
+    ],
+    thumbnail: "from-orange-400 via-rose-500 to-red-600",
+    githubUrl: "https://github.com/Codesheriff-p/Detailing-maniacs.git",
+    previewUrl: "https://detaiilingmaniacs.vercel.app",
   },
 ];
 
