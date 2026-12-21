@@ -180,6 +180,16 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Codesheriff-p/Detailing-maniacs.git",
     previewUrl: "https://detaiilingmaniacs.vercel.app",
   },
+  {
+    title: "747 Detailing Club — website",
+    type: "Business Website",
+    year: "2026",
+    description: "Single-page, animated site for 747 Detailing Club",
+    stack: ["Html", "Tailwind CSS v4", "GSAP + ScrollTrigger"],
+    thumbnail: "from-orange-400 via-rose-500 to-red-600",
+    githubUrl: "https://github.com/Codesheriff-p/747-detailing-club.git",
+    previewUrl: "https://747-detailing-club.vercel.app/",
+  },
 ];
 
 export const stack: StackItem[] = [
