@@ -1,4 +1,14 @@
-import { Braces, Cloud, Code2, Database, Mail, Rocket, ShieldCheck, Smartphone, Workflow } from "lucide-react";
+import {
+  Braces,
+  Cloud,
+  Code2,
+  Database,
+  Mail,
+  Rocket,
+  ShieldCheck,
+  Smartphone,
+  Workflow,
+} from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import {
   SiDocker,
@@ -12,7 +22,7 @@ import {
   SiPostgresql,
   SiReact,
   SiTailwindcss,
-  SiTypescript
+  SiTypescript,
 } from "react-icons/si";
 import type {
   Award,
@@ -24,7 +34,7 @@ import type {
   Service,
   SocialLink,
   StackItem,
-  Testimonial
+  Testimonial,
 } from "@/types";
 
 export const profile: Profile = {
@@ -37,7 +47,7 @@ export const profile: Profile = {
   email: "hello@codesheriff.dev",
   currentPortfolio: "https://codesheriff.vercel.app",
   availability: "Currently available for freelance / remote work",
-  timezone: "GMT+1 · WAT"
+  timezone: "GMT+1 · WAT",
 };
 
 export const navItems: string[] = ["Work", "Services", "Process", "Contact"];
@@ -46,13 +56,17 @@ export const metrics: Metric[] = [
   { value: "5+", label: "Years building" },
   { value: "30+", label: "Projects shipped" },
   { value: "98%", label: "Client satisfaction" },
-  { value: "24h", label: "Avg. response time" }
+  { value: "24h", label: "Avg. response time" },
 ];
 
 export const socials: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/codesheriff", icon: FaGithub },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/codesheriff", icon: FaLinkedin },
-  { label: "Email", href: `mailto:${profile.email}`, icon: Mail }
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/codesheriff",
+    icon: FaLinkedin,
+  },
+  { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
 ];
 
 export const services: Service[] = [
@@ -65,8 +79,8 @@ export const services: Service[] = [
       "Design system & component architecture",
       "Motion and interaction detailing",
       "Performance and Core Web Vitals",
-      "Cross-browser and device QA"
-    ]
+      "Cross-browser and device QA",
+    ],
   },
   {
     title: "Full-Stack Products",
@@ -77,8 +91,8 @@ export const services: Service[] = [
       "API and database design",
       "Authentication and authorization",
       "Admin dashboards and internal tools",
-      "CI/CD and deployment setup"
-    ]
+      "CI/CD and deployment setup",
+    ],
   },
   {
     title: "Web Optimization",
@@ -89,9 +103,9 @@ export const services: Service[] = [
       "Speed and load-time audits",
       "SEO and metadata cleanup",
       "Conversion-focused layout fixes",
-      "Accessibility improvements"
-    ]
-  }
+      "Accessibility improvements",
+    ],
+  },
 ];
 
 export const projects: Project[] = [
@@ -101,9 +115,18 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "A full hospital platform covering patient registration, appointment scheduling, staff management, and billing. JWT + bcrypt authentication with role-based access control for Admin, Doctor, Nurse, and Patient roles, deployed as a decoupled Next.js frontend with an Express REST API backend.",
-    stack: ["Next.js 15", "React 19", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"],
+    stack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Prisma",
+    ],
     thumbnail: "from-sky-400 via-blue-500 to-indigo-600",
-    githubUrl: "https://github.com/codesheriff"
+    githubUrl: "https://github.com/Codesheriff-p/Vitals.git",
+    previewUrl: "https://vitalshms.vercel.app/",
   },
   {
     title: "VoteWave",
@@ -111,21 +134,35 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "A secure online voting platform with candidate management and real-time results. Fixed a JWT/Edge Runtime incompatibility by migrating from jsonwebtoken to jose, with media uploads via UploadThing and zero-downtime deploy migrations on Vercel.",
-    stack: ["Next.js 16", "PostgreSQL (Neon)", "Prisma", "UploadThing", "jose (JWT)"],
+    stack: [
+      "Next.js 16",
+      "PostgreSQL (Neon)",
+      "Prisma",
+      "UploadThing",
+      "jose (JWT)",
+    ],
     thumbnail: "from-emerald-400 via-teal-500 to-cyan-600",
     githubUrl: "https://github.com/codesheriff",
-    previewUrl: "https://votewave-one.vercel.app"
+    previewUrl: "https://votewave-one.vercel.app",
   },
   {
-    title: "Cheren's Interior",
-    type: "Portfolio Website",
-    year: "2025",
+    title: "Infinity Business Center website",
+    type: "Business Website",
+    year: "2026",
     description:
-      "An animated portfolio site built with GSAP ScrollTrigger effects including parallax, marquee, and entrance sequences. Integrated EmailJS for a serverless contact form with multi-page routing.",
-    stack: ["Vite", "React 19", "TypeScript", "Tailwind CSS v4", "GSAP", "React Router", "EmailJS"],
+      "Redesign of infinitybiz.ro, prepared by Northstack Technologies. Static site built with Astro.",
+    stack: [
+      "Astro",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "GSAP",
+      "React Router",
+      "EmailJS",
+    ],
     thumbnail: "from-orange-400 via-rose-500 to-red-600",
-    githubUrl: "https://github.com/codesheriff"
-  }
+    githubUrl: "https://github.com/Codesheriff-p/infinity-business-center.git",
+    previewUrl: "https://infinity-business-center.vercel.app",
+  },
 ];
 
 export const stack: StackItem[] = [
@@ -133,7 +170,7 @@ export const stack: StackItem[] = [
   { name: "TypeScript", icon: ShieldCheck },
   { name: "Node.js APIs", icon: Cloud },
   { name: "Databases", icon: Database },
-  { name: "Responsive UI", icon: Smartphone }
+  { name: "Responsive UI", icon: Smartphone },
 ];
 
 export const stacks: StackItem[] = [
@@ -148,30 +185,34 @@ export const stacks: StackItem[] = [
   { name: "Git", icon: SiGit },
   { name: "GitHub", icon: SiGithub },
   { name: "Docker", icon: SiDocker },
-  { name: "Figma", icon: SiFigma }
+  { name: "Figma", icon: SiFigma },
 ];
 
 export const processSteps: ProcessStep[] = [
   {
     step: "01",
     title: "Book a call",
-    description: "A short intro call to understand the goal, timeline, and constraints."
+    description:
+      "A short intro call to understand the goal, timeline, and constraints.",
   },
   {
     step: "02",
     title: "Project brief",
-    description: "A clear scope, timeline, and cost estimate before any work begins."
+    description:
+      "A clear scope, timeline, and cost estimate before any work begins.",
   },
   {
     step: "03",
     title: "Build",
-    description: "Iterative development with regular check-ins and visible progress."
+    description:
+      "Iterative development with regular check-ins and visible progress.",
   },
   {
     step: "04",
     title: "Launch & handoff",
-    description: "Deployment, documentation, and a clean handoff or ongoing support."
-  }
+    description:
+      "Deployment, documentation, and a clean handoff or ongoing support.",
+  },
 ];
 
 export const experience: Experience[] = [
@@ -185,9 +226,9 @@ export const experience: Experience[] = [
       "Built interactive React components with effective state management, improving UI responsiveness and user experience",
       "Collaborated with senior developers via Git/GitHub, managing branches, pull requests, and code reviews",
       "Strengthened debugging and problem-solving skills through self-testing, documentation, and iterative improvement",
-      "Contributed to accessibility improvements, increasing layout consistency and cross-browser compatibility"
-    ]
-  }
+      "Contributed to accessibility improvements, increasing layout consistency and cross-browser compatibility",
+    ],
+  },
 ];
 
 export const testimonials: Testimonial[] = [
@@ -196,33 +237,41 @@ export const testimonials: Testimonial[] = [
       "Working with CodeSheriff felt like adding a senior engineer to the team overnight. The build was fast, clean, and easy to hand off to.",
     name: "Client Name",
     role: "Founder, Early-Stage Startup",
-    rating: 5
+    rating: 5,
   },
   {
     quote:
       "Clear communication from day one. The site shipped ahead of schedule and the code was easy for our team to pick up afterward.",
     name: "Client Name",
     role: "Product Lead, SaaS Company",
-    rating: 5
-  }
+    rating: 5,
+  },
 ];
 
-export const clients: string[] = ["Nova Labs", "Fieldstack", "Brightline", "Ledger & Co", "Northwind"];
+export const clients: string[] = [
+  "Nova Labs",
+  "Fieldstack",
+  "Brightline",
+  "Ledger & Co",
+  "Northwind",
+];
 
 export const awards: Award[] = [
   {
     title: "Featured Developer Portfolio",
     description: "Recognized for clean UI and strong project presentation.",
-    year: "2026"
+    year: "2026",
   },
   {
     title: "Client Choice — Web Development",
-    description: "Awarded based on repeat client feedback and delivery quality.",
-    year: "2025"
+    description:
+      "Awarded based on repeat client feedback and delivery quality.",
+    year: "2025",
   },
   {
     title: "Fast Turnaround Recognition",
-    description: "Noted for consistent on-time delivery across freelance projects.",
-    year: "2025"
-  }
+    description:
+      "Noted for consistent on-time delivery across freelance projects.",
+    year: "2025",
+  },
 ];
