@@ -15,7 +15,7 @@ export function Footer() {
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                {...(social.href.startsWith("mailto:")
+                {...(social.href.startsWith("mailto:princeamaeze04@gmail.com")
                   ? {}
                   : { target: "_blank", rel: "noopener noreferrer" })}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-neutral-300 transition-colors hover:border-white/20 hover:text-neutral-50"

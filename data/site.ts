@@ -66,7 +66,7 @@ export const socials: SocialLink[] = [
     href: "https://www.linkedin.com/in/codesheriff",
     icon: FaLinkedin,
   },
-  { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
+  { label: "Email", href: `mailto:princeamaeze04@gmail.com`, icon: Mail },
 ];
 
 export const services: Service[] = [
@@ -263,7 +263,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "Working with CodeSheriff felt like adding a senior engineer to the team overnight. The build was fast, clean, and easy to hand off to.",
     name: "Cheren Mitu",
-    role: "Founder, Early-Stage Startup",
+    role: "Founder of Cheren's Interior Design",
     rating: 5,
   },
   {
@@ -275,13 +275,7 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export const clients: string[] = [
-  "Nova Labs",
-  "Fieldstack",
-  "Brightline",
-  "Ledger & Co",
-  "Northwind",
-];
+export const clients: string[] = ["Silicon Delta"];
 
 export const awards: Award[] = [
   {

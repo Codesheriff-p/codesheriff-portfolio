@@ -5,7 +5,11 @@ import { profile } from "@/data/site";
 import { useFadeInStagger } from "@/hooks/useFadeInStagger";
 
 export function CTA() {
-  const ref = useFadeInStagger<HTMLElement>({ y: 20, stagger: 0.1, start: "top 75%" });
+  const ref = useFadeInStagger<HTMLElement>({
+    y: 20,
+    stagger: 0.1,
+    start: "top 75%",
+  });
 
   return (
     <section
@@ -19,11 +23,11 @@ export function CTA() {
         Let&rsquo;s talk.
       </p>
       <a
-        href={`mailto:${profile.email}`}
+        href="mailto:princeamaeze04@gmail.com"
         className="mt-8 inline-flex items-center gap-2 rounded-full bg-coral px-8 py-4 font-semibold text-white transition-transform hover:-translate-y-0.5"
       >
         <Mail size={18} />
-        {profile.email}
+        Send Mail
       </a>
     </section>
   );
