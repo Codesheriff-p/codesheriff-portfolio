@@ -12,6 +12,7 @@ import { Experience } from "@/components/sections/Experience";
 import { Stacks } from "@/components/sections/Stacks";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Clients } from "@/components/sections/Clients";
+import { Awards } from "@/components/sections/Awards";
 import { CTA } from "@/components/sections/CTA";
 
 export default function Home() {
@@ -30,6 +31,7 @@ export default function Home() {
       <Stacks />
       <Testimonials />
       <Clients />
+      <Awards />
       <CTA />
       <Footer />
     </main>

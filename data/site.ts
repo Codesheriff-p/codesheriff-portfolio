@@ -283,22 +283,22 @@ export const clients: string[] = [
   "Northwind",
 ];
 
-// export const awards: Award[] = [
-//   {
-//     title: "Featured Developer Portfolio",
-//     description: "Recognized for clean UI and strong project presentation.",
-//     year: "2026",
-//   },
-//   {
-//     title: "Client Choice — Web Development",
-//     description:
-//       "Awarded based on repeat client feedback and delivery quality.",
-//     year: "2025",
-//   },
-//   {
-//     title: "Fast Turnaround Recognition",
-//     description:
-//       "Noted for consistent on-time delivery across freelance projects.",
-//     year: "2025",
-//   },
-// ];
+export const awards: Award[] = [
+  {
+    title: "Featured Developer Portfolio",
+    description: "Recognized for clean UI and strong project presentation.",
+    year: "2026",
+  },
+  {
+    title: "Client Choice — Web Development",
+    description:
+      "Awarded based on repeat client feedback and delivery quality.",
+    year: "2025",
+  },
+  {
+    title: "Fast Turnaround Recognition",
+    description:
+      "Noted for consistent on-time delivery across freelance projects.",
+    year: "2025",
+  },
+];
