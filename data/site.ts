@@ -53,8 +53,8 @@ export const profile: Profile = {
 export const navItems: string[] = ["Work", "Services", "Process", "Contact"];
 
 export const metrics: Metric[] = [
-  { value: "5+", label: "Years building" },
-  { value: "30+", label: "Projects shipped" },
+  { value: "3+", label: "Years building" },
+  { value: "10+", label: "Projects shipped" },
   { value: "98%", label: "Client satisfaction" },
   { value: "24h", label: "Avg. response time" },
 ];
@@ -262,14 +262,14 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Working with CodeSheriff felt like adding a senior engineer to the team overnight. The build was fast, clean, and easy to hand off to.",
-    name: "Client Name",
+    name: "Cheren Mitu",
     role: "Founder, Early-Stage Startup",
     rating: 5,
   },
   {
     quote:
       "Clear communication from day one. The site shipped ahead of schedule and the code was easy for our team to pick up afterward.",
-    name: "Client Name",
+    name: "Davis Bernedy",
     role: "Product Lead, SaaS Company",
     rating: 5,
   },
@@ -283,22 +283,22 @@ export const clients: string[] = [
   "Northwind",
 ];
 
-export const awards: Award[] = [
-  {
-    title: "Featured Developer Portfolio",
-    description: "Recognized for clean UI and strong project presentation.",
-    year: "2026",
-  },
-  {
-    title: "Client Choice — Web Development",
-    description:
-      "Awarded based on repeat client feedback and delivery quality.",
-    year: "2025",
-  },
-  {
-    title: "Fast Turnaround Recognition",
-    description:
-      "Noted for consistent on-time delivery across freelance projects.",
-    year: "2025",
-  },
-];
+// export const awards: Award[] = [
+//   {
+//     title: "Featured Developer Portfolio",
+//     description: "Recognized for clean UI and strong project presentation.",
+//     year: "2026",
+//   },
+//   {
+//     title: "Client Choice — Web Development",
+//     description:
+//       "Awarded based on repeat client feedback and delivery quality.",
+//     year: "2025",
+//   },
+//   {
+//     title: "Fast Turnaround Recognition",
+//     description:
+//       "Noted for consistent on-time delivery across freelance projects.",
+//     year: "2025",
+//   },
+// ];
