@@ -60,7 +60,7 @@ export const metrics: Metric[] = [
 ];
 
 export const socials: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/codesheriff", icon: FaGithub },
+  { label: "GitHub", href: "https://github.com/Codesheriff-p", icon: FaGithub },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/codesheriff",
