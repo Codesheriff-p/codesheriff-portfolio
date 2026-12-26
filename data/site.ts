@@ -62,14 +62,23 @@ export const metrics: Metric[] = [
 export const githubUsername = "Codesheriff-p";
 
 export const socials: SocialLink[] = [
-  { label: "GitHub", href: `https://github.com/${githubUsername}`, icon: FaGithub },
+  {
+    label: "GitHub",
+    href: `https://github.com/${githubUsername}`,
+    icon: FaGithub,
+  },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/codesheriff",
     icon: FaLinkedin,
     color: "#0a77d5",
   },
-  { label: "Email", href: `mailto:${profile.email}`, icon: Mail, color: "#ea4335" },
+  {
+    label: "Email",
+    href: `mailto:${profile.email}`,
+    icon: Mail,
+    color: "#ea4335",
+  },
 ];
 
 export const services: Service[] = [
@@ -106,7 +115,14 @@ export const projects: Project[] = [
     year: "2026",
     description:
       "Patients, appointments, pharmacy, lab and billing on one shared record. Every account is scoped to its role, so each person opens only the screens their job needs.",
-    stack: ["Next.js", "React", "TypeScript", "MongoDB", "Mongoose", "Tailwind CSS"],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "MongoDB",
+      "Mongoose",
+      "Tailwind CSS",
+    ],
     previewUrl: "https://vitalshms.vercel.app/",
     githubUrl: "https://github.com/Codesheriff-p/Vitals",
   },
