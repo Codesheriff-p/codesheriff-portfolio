@@ -1,19 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Hepta_Slab } from "next/font/google";
+import { Nunito } from "next/font/google";
 import { profile } from "@/data/site";
 import "./globals.css";
 
-const hanken = Hanken_Grotesk({
+const nunito = Nunito({
   subsets: ["latin"],
-  variable: "--font-hanken",
+  variable: "--font-nunito",
   display: "swap",
 });
 
-const hepta = Hepta_Slab({
-  subsets: ["latin"],
-  variable: "--font-hepta",
-  display: "swap",
-});
+const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}`;
 
 const title = `${profile.name} | ${profile.role}`;
 
@@ -33,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#b7c4bd",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
@@ -42,7 +38,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${hanken.variable} ${hepta.variable}`}>
+    <html lang="en" className={nunito.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

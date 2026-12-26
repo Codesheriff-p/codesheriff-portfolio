@@ -1,14 +1,31 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-hepta), ui-serif, Georgia, serif;
-  --color-wall: #b7c4bd;
-  --color-plaster: #eef1ed;
-  --color-line: #c9d2cc;
-  --color-ink: #1a2236;
-  --color-slate: #4c5a56;
-  --color-brass: #e5a836;
+:root {
+  color-scheme: light;
+  --page: #f0f0f0;
+  --card: #ffffff;
+  --well: #f0f0f0;
+  --fg: #000000;
+  --on-fg: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #000000;
+  --card: #161616;
+  --well: #262626;
+  --fg: #ffffff;
+  --on-fg: #000000;
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito), ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-well: var(--well);
+  --color-fg: var(--fg);
+  --color-on-fg: var(--on-fg);
+  --color-muted: color-mix(in srgb, var(--fg) 66%, var(--card));
 }
 
 html {
@@ -17,12 +34,13 @@ html {
 }
 
 body {
-  @apply bg-plaster font-sans text-ink antialiased;
+  @apply bg-page font-sans font-medium text-fg antialiased;
 }
 
 h1,
 h2,
 h3 {
+  @apply font-extrabold;
   text-wrap: balance;
 }
 
@@ -31,20 +49,49 @@ p {
 }
 
 ::selection {
-  @apply bg-brass text-ink;
+  @apply bg-fg text-on-fg;
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--fg);
   outline-offset: 3px;
 }
 
 @utility shell {
-  @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+  @apply mx-auto w-full max-w-[72.5rem] px-4 sm:px-5;
+}
+
+@utility card {
+  @apply rounded-[1.75rem] bg-card sm:rounded-[2rem];
 }
 
 @utility section-title {
-  @apply font-display text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl;
+  @apply text-center text-[2rem] leading-[1.08] tracking-[-0.04em] sm:text-[2.75rem];
+}
+
+@utility button {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3 text-[0.95rem] font-extrabold transition-transform active:scale-95;
+}
+
+@utility notch-ears {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 14px;
+    height: 14px;
+  }
+
+  &::before {
+    right: 100%;
+    background: radial-gradient(circle at 0 100%, transparent 13.5px, #000 14px);
+  }
+
+  &::after {
+    left: 100%;
+    background: radial-gradient(circle at 100% 100%, transparent 13.5px, #000 14px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

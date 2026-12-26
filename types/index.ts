@@ -5,12 +5,10 @@ export type IconComponent = ComponentType<{ size?: number | string; className?: 
 export interface Profile {
   name: string;
   role: string;
-  headline: string;
   summary: string;
   email: string;
   siteUrl: string;
   availability: string;
-  timezone: string;
 }
 
 export interface NavItem {
@@ -27,6 +25,7 @@ export interface SocialLink {
   label: string;
   href: string;
   icon: IconComponent;
+  color?: string;
 }
 
 export interface Service {
@@ -37,12 +36,13 @@ export interface Service {
 
 export interface Project {
   slug: string;
+  icon: IconComponent;
+  color: string;
+  iconColor?: string;
   title: string;
-  type: string;
   year: string;
   description: string;
   stack: string[];
-  color: string;
   previewUrl: string;
   githubUrl?: string;
 }
@@ -50,6 +50,7 @@ export interface Project {
 export interface StackItem {
   name: string;
   icon: IconComponent;
+  color?: string;
 }
 
 export interface ProcessStep {

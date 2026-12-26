@@ -1,4 +1,11 @@
-import { Mail } from "lucide-react";
+import {
+  CarFront,
+  HeartPulse,
+  Infinity as InfinityIcon,
+  Mail,
+  SprayCan,
+  Vote,
+} from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import {
   SiDocker,
@@ -31,20 +38,18 @@ import type {
 export const profile: Profile = {
   name: "CodeSheriff",
   role: "Software Developer",
-  headline: "I build clean, scalable web experiences for ambitious products.",
   summary:
-    "CodeSheriff is a software developer building responsive interfaces, reliable backends and fast websites for businesses and product teams.",
+    "CodeSheriff is a software developer building responsive interfaces and fast, reliable websites for businesses and product teams.",
   email: "princeamaeze04@gmail.com",
   siteUrl: "https://codesheriff.vercel.app",
   availability: "Available for freelance and remote work",
-  timezone: "Africa/Lagos",
 };
 
 export const navItems: NavItem[] = [
   { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
 ];
 
 export const metrics: Metric[] = [
@@ -54,14 +59,17 @@ export const metrics: Metric[] = [
   { value: "24h", label: "Avg. response time" },
 ];
 
+export const githubUsername = "Codesheriff-p";
+
 export const socials: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/Codesheriff-p", icon: FaGithub },
+  { label: "GitHub", href: `https://github.com/${githubUsername}`, icon: FaGithub },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/codesheriff",
     icon: FaLinkedin,
+    color: "#0a77d5",
   },
-  { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
+  { label: "Email", href: `mailto:${profile.email}`, icon: Mail, color: "#ea4335" },
 ];
 
 export const services: Service[] = [
@@ -74,17 +82,6 @@ export const services: Service[] = [
       "Motion and interaction detailing",
       "Performance and Core Web Vitals",
       "Cross-browser and device QA",
-    ],
-  },
-  {
-    title: "Full-Stack Products",
-    description:
-      "Practical product builds with APIs, dashboards, authentication, data flows, and deployable architecture.",
-    highlights: [
-      "API and database design",
-      "Authentication and authorization",
-      "Admin dashboards and internal tools",
-      "CI/CD and deployment setup",
     ],
   },
   {
@@ -103,77 +100,78 @@ export const services: Service[] = [
 export const projects: Project[] = [
   {
     slug: "vitals",
+    icon: HeartPulse,
+    color: "#0e9f6e",
     title: "Vitals",
-    type: "Hospital management system",
     year: "2026",
     description:
       "Patients, appointments, pharmacy, lab and billing on one shared record. Every account is scoped to its role, so each person opens only the screens their job needs.",
     stack: ["Next.js", "React", "TypeScript", "MongoDB", "Mongoose", "Tailwind CSS"],
-    color: "#1c6b50",
     previewUrl: "https://vitalshms.vercel.app/",
     githubUrl: "https://github.com/Codesheriff-p/Vitals",
   },
   {
     slug: "infinity-business-center",
+    icon: InfinityIcon,
+    color: "#d3104a",
     title: "Infinity Business Center",
-    type: "Business website redesign",
     year: "2026",
     description:
       "A redesign of infinitybiz.ro, a project and risk management consultancy. Built as a fast static site in Romanian and English.",
     stack: ["Astro", "TypeScript"],
-    color: "#a80f3a",
     previewUrl: "https://infinity-business-center.vercel.app",
   },
   {
     slug: "747-detailing-club",
+    icon: CarFront,
+    color: "#ffb000",
+    iconColor: "#000000",
     title: "747 Detailing Club",
-    type: "Business website",
     year: "2026",
     description:
       "A single-page animated site for a premium car detailing studio in Bucharest, with scroll-driven motion throughout.",
     stack: ["HTML", "CSS", "GSAP", "ScrollTrigger"],
-    color: "#f0a90c",
     previewUrl: "https://747-detailing-club.vercel.app/",
   },
   {
     slug: "detailing-maniacs",
+    icon: SprayCan,
+    color: "#e30613",
     title: "Detailing Maniacs",
-    type: "Business website redesign",
     year: "2026",
     description:
       "A redesign of detailingmaniacs.ro covering services, prices and packages, with every page address kept the same as the original site.",
     stack: ["Astro", "TypeScript"],
-    color: "#c5141b",
     previewUrl: "https://detaiilingmaniacs.vercel.app",
     githubUrl: "https://github.com/Codesheriff-p/Detailing-maniacs",
   },
   {
     slug: "votewave",
+    icon: Vote,
+    color: "#2563eb",
     title: "VoteWave",
-    type: "Student voting platform",
     year: "2025",
     description:
       "Online school elections with candidate management, one vote per student and live results.",
     stack: ["Next.js", "PostgreSQL", "Prisma", "UploadThing", "jose"],
-    color: "#0b7f6b",
     previewUrl: "https://votewave-one.vercel.app",
     githubUrl: "https://github.com/Codesheriff-p/votewave",
   },
 ];
 
 export const stacks: StackItem[] = [
-  { name: "React", icon: SiReact },
+  { name: "React", icon: SiReact, color: "#149eca" },
   { name: "Next.js", icon: SiNextdotjs },
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "JavaScript", icon: SiJavascript },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
-  { name: "GSAP", icon: SiGreensock },
-  { name: "Node.js", icon: SiNodedotjs },
-  { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "Git", icon: SiGit },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178c6" },
+  { name: "JavaScript", icon: SiJavascript, color: "#e5c700" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06b6d4" },
+  { name: "GSAP", icon: SiGreensock, color: "#0bb53d" },
+  { name: "Node.js", icon: SiNodedotjs, color: "#5fa04e" },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "#4169e1" },
+  { name: "Git", icon: SiGit, color: "#f03c2e" },
   { name: "GitHub", icon: SiGithub },
-  { name: "Docker", icon: SiDocker },
-  { name: "Figma", icon: SiFigma },
+  { name: "Docker", icon: SiDocker, color: "#2496ed" },
+  { name: "Figma", icon: SiFigma, color: "#f24e1e" },
 ];
 
 export const processSteps: ProcessStep[] = [

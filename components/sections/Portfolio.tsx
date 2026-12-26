@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { projects } from "@/data/site";
+import { ProjectTile } from "@/components/ui/ProjectTile";
 import type { Project } from "@/types";
 
 function ProjectShots({ project, featured }: { project: Project; featured: boolean }) {
@@ -12,14 +13,13 @@ function ProjectShots({ project, featured }: { project: Project; featured: boole
       rel="noopener noreferrer"
       tabIndex={-1}
       aria-hidden="true"
-      className={`group relative block overflow-hidden rounded-3xl ${
+      className={`group relative block overflow-hidden rounded-[1.25rem] bg-well sm:rounded-3xl ${
         featured ? "aspect-[4/3] lg:aspect-[2/1]" : "aspect-[4/3]"
       }`}
-      style={{ backgroundColor: project.color }}
     >
       <div
-        className={`absolute left-[7%] overflow-hidden rounded-xl shadow-2xl shadow-black/35 ${
-          featured ? "top-[13%] w-[80%] lg:top-[12%] lg:w-[74%]" : "top-[13%] w-[80%]"
+        className={`absolute left-[6%] top-[10%] w-[82%] overflow-hidden rounded-xl shadow-xl shadow-black/20 ${
+          featured ? "lg:w-[76%]" : ""
         }`}
       >
         <Image
@@ -27,13 +27,13 @@ function ProjectShots({ project, featured }: { project: Project; featured: boole
           alt=""
           width={2000}
           height={1250}
-          sizes={featured ? "(min-width: 1344px) 930px, 80vw" : "(min-width: 1024px) 500px, 80vw"}
+          sizes={featured ? "(min-width: 1160px) 850px, 80vw" : "(min-width: 1024px) 450px, 80vw"}
           className="h-auto w-full"
         />
       </div>
       <div
-        className={`absolute bottom-[-6%] right-[6%] overflow-hidden rounded-[1.1rem] border-4 border-ink shadow-2xl shadow-black/45 transition-transform duration-500 ease-out group-hover:-translate-y-[7%] sm:rounded-[1.6rem] sm:border-[6px] ${
-          featured ? "w-[23%] lg:w-[18%]" : "w-[23%]"
+        className={`absolute bottom-[-6%] right-[5%] w-[24%] overflow-hidden rounded-[1.1rem] border-4 border-black shadow-2xl shadow-black/40 transition-transform duration-500 ease-out group-hover:-translate-y-[7%] sm:rounded-[1.5rem] sm:border-[6px] ${
+          featured ? "lg:w-[18.5%]" : ""
         }`}
       >
         <Image
@@ -41,7 +41,7 @@ function ProjectShots({ project, featured }: { project: Project; featured: boole
           alt=""
           width={780}
           height={1688}
-          sizes="(min-width: 1024px) 240px, 25vw"
+          sizes="(min-width: 1024px) 210px, 25vw"
           className="h-auto w-full"
         />
       </div>
@@ -49,62 +49,70 @@ function ProjectShots({ project, featured }: { project: Project; featured: boole
   );
 }
 
-function ProjectItem({ project, featured = false }: { project: Project; featured?: boolean }) {
+function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   return (
-    <article className={featured ? "lg:col-span-2" : ""}>
-      <ProjectShots project={project} featured={featured} />
-      <div className={featured ? "mt-6 lg:grid lg:grid-cols-2 lg:gap-x-10" : "mt-6"}>
-        <div>
-          <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
-            {project.title}
-          </h3>
-          <p className="mt-1.5 text-slate">
-            {project.type}, {project.year}
-          </p>
+    <article
+      id={project.slug}
+      data-spy
+      className={`card flex flex-col p-2.5 sm:p-5 ${featured ? "lg:col-span-2" : ""}`}
+    >
+      <div
+        className={`flex flex-1 flex-col px-2.5 pb-5 pt-2.5 sm:px-2 sm:pt-1 ${
+          featured ? "lg:flex-row lg:items-center lg:gap-8" : ""
+        }`}
+      >
+        <div className="flex shrink-0 items-center gap-3">
+          <ProjectTile project={project} className="w-12 shrink-0" />
+          <h3 className="text-[1.35rem] leading-tight tracking-[-0.03em]">{project.title}</h3>
+          <span
+            className={`rounded-lg bg-well px-2 py-1 text-[0.8rem] font-extrabold ${
+              featured ? "max-lg:ml-auto" : "ml-auto"
+            }`}
+          >
+            {project.year}
+          </span>
         </div>
-        <div className={featured ? "mt-4 lg:mt-1" : "mt-4"}>
-          <p className="max-w-[36rem] text-lg leading-relaxed">{project.description}</p>
-          <p className="mt-3 text-slate">Built with {project.stack.join(", ")}</p>
-          <div className="mt-4 flex flex-wrap gap-x-7 gap-y-2 font-semibold">
+        <div className={featured ? "mt-4 lg:mt-0 lg:flex-1" : "mt-4 flex-1"}>
+          <p className="text-[1.05rem] leading-snug">{project.description}</p>
+          <p className="mt-2 text-[0.95rem] text-muted">{project.stack.join(", ")}</p>
+        </div>
+        <div className={`mt-5 flex flex-wrap gap-2 ${featured ? "lg:mt-0 lg:shrink-0" : ""}`}>
+          <a
+            href={project.previewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit the ${project.title} site`}
+            className="button bg-well hover:bg-fg hover:text-on-fg"
+          >
+            Visit site
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          {project.githubUrl && (
             <a
-              href={project.previewUrl}
+              href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Visit the ${project.title} site`}
-              className="inline-flex items-center gap-1.5 py-1.5 underline decoration-brass decoration-[3px] underline-offset-[6px] hover:decoration-ink"
+              aria-label={`View the ${project.title} code on GitHub`}
+              className="button bg-well hover:bg-fg hover:text-on-fg"
             >
-              Visit site
-              <ArrowUpRight size={18} aria-hidden="true" />
+              <FaGithub size={16} aria-hidden="true" />
+              Code
             </a>
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View the ${project.title} code on GitHub`}
-                className="inline-flex items-center gap-2 py-1.5 underline decoration-line decoration-[3px] underline-offset-[6px] hover:decoration-ink"
-              >
-                <FaGithub size={17} aria-hidden="true" />
-                View code
-              </a>
-            )}
-          </div>
+          )}
         </div>
       </div>
+      <ProjectShots project={project} featured={featured} />
     </article>
   );
 }
 
 export function Portfolio() {
-  const [first, ...rest] = projects;
-
   return (
-    <section id="work" className="shell py-20 sm:py-28">
+    <section id="work" className="shell pt-16 sm:pt-20">
       <h2 className="section-title">Selected work</h2>
-      <div className="mt-10 grid gap-x-10 gap-y-16 sm:mt-14 lg:grid-cols-2 lg:gap-y-20">
-        <ProjectItem project={first} featured />
-        {rest.map((project) => (
-          <ProjectItem key={project.slug} project={project} />
+      <div className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-2">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} featured={index === 0} />
         ))}
       </div>
     </section>
