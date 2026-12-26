@@ -1,41 +1,48 @@
-import type { Metadata } from "next";
-import { Archivo_Black, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Hanken_Grotesk, Hepta_Slab } from "next/font/google";
+import { profile } from "@/data/site";
 import "./globals.css";
 
-const inter = Inter({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap"
+  variable: "--font-hanken",
+  display: "swap",
 });
 
-const archivoBlack = Archivo_Black({
+const hepta = Hepta_Slab({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-display",
-  display: "swap"
+  variable: "--font-hepta",
+  display: "swap",
 });
+
+const title = `${profile.name} | ${profile.role}`;
 
 export const metadata: Metadata = {
-  title: "CodeSheriff | Software Developer Portfolio",
-  description:
-    "Professional portfolio for CodeSheriff, a software developer building modern web applications and digital products.",
+  metadataBase: new URL(profile.siteUrl),
+  title,
+  description: profile.summary,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "CodeSheriff | Software Developer Portfolio",
-    description:
-      "Modern portfolio showcasing selected projects, services, experience, and contact details.",
-    url: "https://codesheriff.vercel.app",
-    siteName: "CodeSheriff Portfolio",
-    type: "website"
-  }
+    title,
+    description: profile.summary,
+    url: "/",
+    siteName: profile.name,
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#b7c4bd",
 };
 
 export default function RootLayout({
-  children
+  children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${archivoBlack.variable}`}>
+    <html lang="en" className={`${hanken.variable} ${hepta.variable}`}>
       <body>{children}</body>
     </html>
   );

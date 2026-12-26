@@ -1,14 +1,4 @@
-import {
-  Braces,
-  Cloud,
-  Code2,
-  Database,
-  Mail,
-  Rocket,
-  ShieldCheck,
-  Smartphone,
-  Workflow,
-} from "lucide-react";
+import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import {
   SiDocker,
@@ -28,6 +18,7 @@ import type {
   Award,
   Experience,
   Metric,
+  NavItem,
   ProcessStep,
   Profile,
   Project,
@@ -42,15 +33,19 @@ export const profile: Profile = {
   role: "Software Developer",
   headline: "I build clean, scalable web experiences for ambitious products.",
   summary:
-    "A product-minded developer focused on responsive interfaces, reliable backend workflows, and polished user experiences. This refreshed portfolio keeps the CodeSheriff brand while giving the site a sharper, more professional presentation.",
-  location: "Available for remote work",
-  email: "hello@codesheriff.dev",
-  currentPortfolio: "https://codesheriff.vercel.app",
-  availability: "Currently available for freelance / remote work",
-  timezone: "GMT+1 · WAT",
+    "CodeSheriff is a software developer building responsive interfaces, reliable backends and fast websites for businesses and product teams.",
+  email: "princeamaeze04@gmail.com",
+  siteUrl: "https://codesheriff.vercel.app",
+  availability: "Available for freelance and remote work",
+  timezone: "Africa/Lagos",
 };
 
-export const navItems: string[] = ["Work", "Services", "Process", "Contact"];
+export const navItems: NavItem[] = [
+  { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "Process", href: "#process" },
+  { label: "About", href: "#about" },
+];
 
 export const metrics: Metric[] = [
   { value: "3+", label: "Years building" },
@@ -66,7 +61,7 @@ export const socials: SocialLink[] = [
     href: "https://www.linkedin.com/in/codesheriff",
     icon: FaLinkedin,
   },
-  { label: "Email", href: `mailto:princeamaeze04@gmail.com`, icon: Mail },
+  { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
 ];
 
 export const services: Service[] = [
@@ -74,7 +69,6 @@ export const services: Service[] = [
     title: "Frontend Engineering",
     description:
       "Accessible, responsive interfaces with strong component structure, motion, and performance-aware implementation.",
-    icon: Code2,
     highlights: [
       "Design system & component architecture",
       "Motion and interaction detailing",
@@ -86,7 +80,6 @@ export const services: Service[] = [
     title: "Full-Stack Products",
     description:
       "Practical product builds with APIs, dashboards, authentication, data flows, and deployable architecture.",
-    icon: Workflow,
     highlights: [
       "API and database design",
       "Authentication and authorization",
@@ -98,7 +91,6 @@ export const services: Service[] = [
     title: "Web Optimization",
     description:
       "Portfolio, landing page, and app improvements that make products feel faster, clearer, and more trustworthy.",
-    icon: Rocket,
     highlights: [
       "Speed and load-time audits",
       "SEO and metadata cleanup",
@@ -110,94 +102,63 @@ export const services: Service[] = [
 
 export const projects: Project[] = [
   {
-    title: "Hospital Management System",
-    type: "Healthcare Platform",
+    slug: "vitals",
+    title: "Vitals",
+    type: "Hospital management system",
     year: "2026",
     description:
-      "A full hospital platform covering patient registration, appointment scheduling, staff management, and billing. JWT + bcrypt authentication with role-based access control for Admin, Doctor, Nurse, and Patient roles, deployed as a decoupled Next.js frontend with an Express REST API backend.",
-    stack: [
-      "Next.js 15",
-      "React 19",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Prisma",
-    ],
-    thumbnail: "from-sky-400 via-blue-500 to-indigo-600",
-    githubUrl: "https://github.com/Codesheriff-p/Vitals.git",
+      "Patients, appointments, pharmacy, lab and billing on one shared record. Every account is scoped to its role, so each person opens only the screens their job needs.",
+    stack: ["Next.js", "React", "TypeScript", "MongoDB", "Mongoose", "Tailwind CSS"],
+    color: "#1c6b50",
     previewUrl: "https://vitalshms.vercel.app/",
+    githubUrl: "https://github.com/Codesheriff-p/Vitals",
   },
   {
-    title: "VoteWave",
-    type: "Voting Platform",
-    year: "2025",
-    description:
-      "A secure online voting platform with candidate management and real-time results. Fixed a JWT/Edge Runtime incompatibility by migrating from jsonwebtoken to jose, with media uploads via UploadThing and zero-downtime deploy migrations on Vercel.",
-    stack: [
-      "Next.js 16",
-      "PostgreSQL (Neon)",
-      "Prisma",
-      "UploadThing",
-      "jose (JWT)",
-    ],
-    thumbnail: "from-emerald-400 via-teal-500 to-cyan-600",
-    githubUrl: "https://github.com/codesheriff",
-    previewUrl: "https://votewave-one.vercel.app",
-  },
-  {
-    title: "Infinity Business Center website",
-    type: "Business Website",
+    slug: "infinity-business-center",
+    title: "Infinity Business Center",
+    type: "Business website redesign",
     year: "2026",
-    description: "Redesign of infinitybiz.ro . Static site built with Astro.",
-    stack: [
-      "Astro",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "GSAP",
-      "React Router",
-      "EmailJS",
-    ],
-    thumbnail: "from-orange-400 via-rose-500 to-red-600",
-    githubUrl: "https://github.com/Codesheriff-p/infinity-business-center.git",
+    description:
+      "A redesign of infinitybiz.ro, a project and risk management consultancy. Built as a fast static site in Romanian and English.",
+    stack: ["Astro", "TypeScript"],
+    color: "#a80f3a",
     previewUrl: "https://infinity-business-center.vercel.app",
   },
   {
-    title: "Detailing Maniacs — website redesign",
-    type: "Business Website",
+    slug: "747-detailing-club",
+    title: "747 Detailing Club",
+    type: "Business website",
     year: "2026",
     description:
-      "Redesign of detailingmaniacs.ro prepared built with Astro as a fast static site.",
-    stack: [
-      "Astro",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "GSAP",
-      "React Router",
-      "EmailJS",
-    ],
-    thumbnail: "from-orange-400 via-rose-500 to-red-600",
-    githubUrl: "https://github.com/Codesheriff-p/Detailing-maniacs.git",
-    previewUrl: "https://detaiilingmaniacs.vercel.app",
-  },
-  {
-    title: "747 Detailing Club — website",
-    type: "Business Website",
-    year: "2026",
-    description: "Single-page, animated site for 747 Detailing Club",
-    stack: ["Html", "Tailwind CSS v4", "GSAP + ScrollTrigger"],
-    thumbnail: "from-orange-400 via-rose-500 to-red-600",
-    githubUrl: "https://github.com/Codesheriff-p/747-detailing-club.git",
+      "A single-page animated site for a premium car detailing studio in Bucharest, with scroll-driven motion throughout.",
+    stack: ["HTML", "CSS", "GSAP", "ScrollTrigger"],
+    color: "#f0a90c",
     previewUrl: "https://747-detailing-club.vercel.app/",
   },
-];
-
-export const stack: StackItem[] = [
-  { name: "React / Next.js", icon: Braces },
-  { name: "TypeScript", icon: ShieldCheck },
-  { name: "Node.js APIs", icon: Cloud },
-  { name: "Databases", icon: Database },
-  { name: "Responsive UI", icon: Smartphone },
+  {
+    slug: "detailing-maniacs",
+    title: "Detailing Maniacs",
+    type: "Business website redesign",
+    year: "2026",
+    description:
+      "A redesign of detailingmaniacs.ro covering services, prices and packages, with every page address kept the same as the original site.",
+    stack: ["Astro", "TypeScript"],
+    color: "#c5141b",
+    previewUrl: "https://detaiilingmaniacs.vercel.app",
+    githubUrl: "https://github.com/Codesheriff-p/Detailing-maniacs",
+  },
+  {
+    slug: "votewave",
+    title: "VoteWave",
+    type: "Student voting platform",
+    year: "2025",
+    description:
+      "Online school elections with candidate management, one vote per student and live results.",
+    stack: ["Next.js", "PostgreSQL", "Prisma", "UploadThing", "jose"],
+    color: "#0b7f6b",
+    previewUrl: "https://votewave-one.vercel.app",
+    githubUrl: "https://github.com/Codesheriff-p/votewave",
+  },
 ];
 
 export const stacks: StackItem[] = [
@@ -217,25 +178,21 @@ export const stacks: StackItem[] = [
 
 export const processSteps: ProcessStep[] = [
   {
-    step: "01",
     title: "Book a call",
     description:
       "A short intro call to understand the goal, timeline, and constraints.",
   },
   {
-    step: "02",
     title: "Project brief",
     description:
       "A clear scope, timeline, and cost estimate before any work begins.",
   },
   {
-    step: "03",
     title: "Build",
     description:
       "Iterative development with regular check-ins and visible progress.",
   },
   {
-    step: "04",
     title: "Launch & handoff",
     description:
       "Deployment, documentation, and a clean handoff or ongoing support.",
@@ -246,7 +203,7 @@ export const experience: Experience[] = [
   {
     role: "Frontend Developer Intern",
     company: "Silicon Delta",
-    period: "2024 — Present",
+    period: "2024 to present",
     description:
       "Building and maintaining responsive web components and landing pages with HTML5, CSS3, Tailwind CSS, JavaScript, and React.js.",
     highlights: [
@@ -264,18 +221,14 @@ export const testimonials: Testimonial[] = [
       "Working with CodeSheriff felt like adding a senior engineer to the team overnight. The build was fast, clean, and easy to hand off to.",
     name: "Cheren Mitu",
     role: "Founder of Cheren's Interior Design",
-    rating: 5,
   },
   {
     quote:
       "Clear communication from day one. The site shipped ahead of schedule and the code was easy for our team to pick up afterward.",
     name: "Davis Bernedy",
     role: "Product Lead, SaaS Company",
-    rating: 5,
   },
 ];
-
-export const clients: string[] = ["Silicon Delta"];
 
 export const awards: Award[] = [
   {
@@ -284,7 +237,7 @@ export const awards: Award[] = [
     year: "2026",
   },
   {
-    title: "Client Choice — Web Development",
+    title: "Client Choice, Web Development",
     description:
       "Awarded based on repeat client feedback and delivery quality.",
     year: "2025",

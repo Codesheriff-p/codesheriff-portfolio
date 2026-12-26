@@ -1,34 +1,24 @@
-"use client";
-
-import { Mail } from "lucide-react";
 import { profile } from "@/data/site";
-import { useFadeInStagger } from "@/hooks/useFadeInStagger";
+import { LocalTime } from "@/components/ui/LocalTime";
 
 export function CTA() {
-  const ref = useFadeInStagger<HTMLElement>({
-    y: 20,
-    stagger: 0.1,
-    start: "top 75%",
-  });
-
   return (
-    <section
-      id="contact"
-      ref={ref}
-      className="px-5 py-20 text-center sm:px-10 sm:py-32"
-    >
-      <p className="font-display text-3xl leading-tight tracking-tight sm:text-5xl">
-        Have an awesome idea?
-        <br />
-        Let&rsquo;s talk.
-      </p>
-      <a
-        href="mailto:princeamaeze04@gmail.com"
-        className="mt-8 inline-flex items-center gap-2 rounded-full bg-coral px-8 py-4 font-semibold text-white transition-transform hover:-translate-y-0.5"
-      >
-        <Mail size={18} />
-        Send Mail
-      </a>
+    <section id="contact" className="bg-ink text-plaster">
+      <div className="shell py-20 sm:py-32">
+        <h2 className="max-w-[56rem] font-display text-[clamp(2.5rem,6.5vw,6rem)] font-semibold leading-[1.04] tracking-[-0.045em]">
+          Have an idea? Let&rsquo;s talk.
+        </h2>
+        <p className="mt-6 max-w-[36rem] text-lg leading-relaxed text-plaster/80 sm:text-xl">
+          {profile.availability}. Tell me what you&rsquo;re building and when you need it.
+          <LocalTime />
+        </p>
+        <a
+          href={`mailto:${profile.email}`}
+          className="mt-10 inline-block max-w-full break-words rounded-full bg-brass px-7 py-4 text-lg font-semibold text-ink transition-colors hover:bg-plaster sm:px-9 sm:py-5 sm:text-xl"
+        >
+          {profile.email}
+        </a>
+      </div>
     </section>
   );
 }

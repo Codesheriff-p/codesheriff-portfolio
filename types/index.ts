@@ -7,11 +7,15 @@ export interface Profile {
   role: string;
   headline: string;
   summary: string;
-  location: string;
   email: string;
-  currentPortfolio: string;
+  siteUrl: string;
   availability: string;
   timezone: string;
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
 }
 
 export interface Metric {
@@ -28,19 +32,19 @@ export interface SocialLink {
 export interface Service {
   title: string;
   description: string;
-  icon: IconComponent;
   highlights: string[];
 }
 
 export interface Project {
+  slug: string;
   title: string;
   type: string;
   year: string;
   description: string;
   stack: string[];
-  thumbnail: string;
-  githubUrl: string;
-  previewUrl?: string;
+  color: string;
+  previewUrl: string;
+  githubUrl?: string;
 }
 
 export interface StackItem {
@@ -49,7 +53,6 @@ export interface StackItem {
 }
 
 export interface ProcessStep {
-  step: string;
   title: string;
   description: string;
 }
@@ -66,7 +69,6 @@ export interface Testimonial {
   quote: string;
   name: string;
   role: string;
-  rating: number;
 }
 
 export interface Award {

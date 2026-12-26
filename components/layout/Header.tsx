@@ -1,49 +1,82 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { navItems } from "@/data/site";
-import { MobileNav } from "./MobileNav";
+import { navItems, profile } from "@/data/site";
+import { Star } from "@/components/ui/Star";
 
 export function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/80 backdrop-blur-xl">
-        <div className="flex items-center justify-between px-5 py-4 sm:px-10">
+    <header className="sticky top-0 z-50 bg-wall">
+      <div className="shell flex h-[4.5rem] items-center justify-between">
+        <a
+          href="#top"
+          onClick={() => setOpen(false)}
+          className="flex items-center gap-2 font-display text-xl font-bold tracking-[-0.04em]"
+        >
+          <Star className="h-8 w-8" />
+          {profile.name}
+        </a>
+
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="font-medium decoration-2 underline-offset-8 hover:underline"
+            >
+              {item.label}
+            </a>
+          ))}
           <a
-            className="font-display text-base tracking-tight text-neutral-50"
-            href="#top"
-            aria-label="CodeSheriff home"
+            href="#contact"
+            className="rounded-full bg-ink px-5 py-2.5 font-semibold text-plaster transition-colors hover:bg-brass hover:text-ink"
           >
-            CODESHERIFF<sup className="text-xs">®</sup>
+            Contact
           </a>
+        </nav>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
-            {navItems.map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="text-sm font-medium text-neutral-400 transition-colors hover:text-neutral-50"
-              >
-                {item}
-              </a>
-            ))}
-          </nav>
+        <button
+          type="button"
+          className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X size={26} /> : <Menu size={26} />}
+        </button>
+      </div>
 
-          <button
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-neutral-50 md:hidden"
-            type="button"
-            aria-label="Toggle navigation"
-            onClick={() => setMenuOpen((value) => !value)}
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-      </header>
-
-      <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} />
-    </>
+      {open && (
+        <nav
+          id="mobile-nav"
+          className="shell absolute inset-x-0 top-full bg-wall pb-8 pt-2 md:hidden"
+          aria-label="Mobile"
+        >
+          {[...navItems, { label: "Contact", href: "#contact" }].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="block py-2.5 font-display text-3xl font-semibold tracking-[-0.03em]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
   );
 }

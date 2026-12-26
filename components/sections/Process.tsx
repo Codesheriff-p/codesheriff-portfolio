@@ -1,25 +1,25 @@
-"use client";
-
 import { processSteps } from "@/data/site";
-import { useFadeInStagger } from "@/hooks/useFadeInStagger";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Process() {
-  const gridRef = useFadeInStagger<HTMLDivElement>();
-
   return (
-    <section id="process" className="px-5 py-16 sm:px-10 sm:py-24">
-      <SectionHeading kicker="How It Works" />
-
-      <div ref={gridRef} className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {processSteps.map((step) => (
-          <div key={step.step} className="rounded-2xl border border-white/10 bg-panel p-6">
-            <span className="font-display text-sm text-coral">{step.step}</span>
-            <h3 className="mt-4 font-display text-lg">{step.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-400">{step.description}</p>
-          </div>
+    <section id="process" className="shell py-20 sm:py-28">
+      <h2 className="section-title">How a project runs</h2>
+      <ol className="mt-12 grid gap-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {processSteps.map((step, index) => (
+          <li key={step.title} className="flex gap-5 lg:block">
+            <span
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brass font-display text-2xl font-bold"
+              aria-hidden="true"
+            >
+              {index + 1}
+            </span>
+            <div className="lg:mt-6">
+              <h3 className="font-display text-xl font-semibold tracking-[-0.03em]">{step.title}</h3>
+              <p className="mt-2 text-lg leading-relaxed text-slate">{step.description}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

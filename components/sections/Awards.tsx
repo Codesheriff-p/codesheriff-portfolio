@@ -1,27 +1,20 @@
 import { awards } from "@/data/site";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Awards() {
   return (
-    <section className="px-5 py-16 sm:px-10 sm:py-24">
-      <SectionHeading kicker="Winning Awards" align="left" />
-
-      <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
+    <section className="shell grid gap-8 pb-20 sm:pb-28 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+      <h2 className="font-display text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">Recognition</h2>
+      <ul className="divide-y divide-line">
         {awards.map((award) => (
-          <div
-            key={award.title}
-            className="flex flex-col gap-1 py-6 sm:flex-row sm:items-center sm:justify-between"
-          >
+          <li key={award.title} className="flex justify-between gap-6 py-6 first:pt-0 last:pb-0">
             <div>
-              <h3 className="font-display text-base sm:text-lg">
-                {award.title}
-              </h3>
-              <p className="text-sm text-neutral-500">{award.description}</p>
+              <h3 className="text-xl font-semibold">{award.title}</h3>
+              <p className="mt-1 text-slate">{award.description}</p>
             </div>
-            <span className="font-display text-sm text-neutral-500">{`// ${award.year}`}</span>
-          </div>
+            <span className="text-lg tabular-nums text-slate">{award.year}</span>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
